@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJRMotor | Taller Mecánico Profesional</title>
+
+<style>
+:root{
+--dark:#1b1f24;
+--dark2:#2a2f36;
+--orange:#8d420d;
+--white:#ffffff;
+--gray:#f4f4f4;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--gray);
+color:#3f3d3d;
+overflow-x:hidden;
+}
+
+header{
+height:100vh;
+background:
+linear-gradient(rgba(24, 23, 23, 0.75),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:5rem;
+letter-spacing:3px;
+}
+
+.hero span{
+color:var(--orange);
+}
+
+.hero p{
+font-size:1.3rem;
+margin:20px 0;
+}
+
+.btn{
+background:var(--orange);
+padding:15px 30px;
+border-radius:5px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.9);
+padding:15px;
+z-index:1000;
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.logo{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+.logo-icon{
+width:90px;
+height:90px;
+border:4px solid var(--orange);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+}
+
+section{
+padding:90px 10%;
+}
+
+.title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.title h2{
+font-size:2.8rem;
+color:var(--dark);
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+border-top:5px solid var(--orange);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.price{
+color:var(--orange);
+font-weight:bold;
+margin-top:10px;
+}
+
+.brands{
+background:var(--dark);
+color:white;
+}
+
+.brand-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.brand{
+background:var(--dark2);
+padding:20px;
+text-align:center;
+border-radius:10px;
+font-weight:bold;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.stat{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:10px;
+}
+
+.number{
+font-size:3rem;
+font-weight:bold;
+color:var(--orange);
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.testimonial{
+background:white;
+padding:25px;
+border-left:5px solid var(--orange);
+border-radius:10px;
+}
+
+form{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:var(--orange);
+color:white;
+border:none;
+font-size:1rem;
+cursor:pointer;
+}
+
+.contact{
+background:var(--dark);
+color:white;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+iframe{
+width:100%;
+height:350px;
+border:none;
+border-radius:10px;
+}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+}
+
+footer{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+@media(max-width:768px){
+.hero h1{font-size:3rem;}
+.contact-grid{grid-template-columns:1fr;}
+nav ul{flex-wrap:wrap;}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#marcas">Marcas</a></li>
+<li><a href="#garantia">Garantía</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#agenda">Agenda</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+
+<header>
+<div class="hero">
+
+<div class="logo">
+<div class="logo-icon">⚙️</div>
+</div>
+
+<h1>JJR<span>Motor</span></h1>
+
+<p>
+Especialistas en mecánica automotriz con más de 15 años de experiencia.
+</p>
+
+<a href="#agenda" class="btn">Agendar Revisión</a>
+
+</div>
+</header>
+
+<section id="servicios">
+
+<div class="title">
+<h2>Nuestros Servicios</h2>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>Cambio de Aceite</h3>
+<p>Mantenimiento preventivo del motor.</p>
+<div class="price">₡20.000 - ₡45.000</div>
+</div>
+
+<div class="card">
+<h3>Frenos</h3>
+<p>Pastillas, discos y sistema de frenado.</p>
+<div class="price">₡35.000 - ₡150.000</div>
+</div>
+
+<div class="card">
+<h3>Alineación y Balanceo</h3>
+<p>Mayor estabilidad y vida útil de llantas.</p>
+<div class="price">₡18.000 - ₡35.000</div>
+</div>
+
+<div class="card">
+<h3>Suspensión</h3>
+<p>Amortiguadores y componentes.</p>
+<div class="price">₡45.000+</div>
+</div>
+
+<div class="card">
+<h3>Diagnóstico Electrónico</h3>
+<p>Escaneo computarizado profesional.</p>
+<div class="price">₡15.000+</div>
+</div>
+
+<div class="card">
+<h3>Aire Acondicionado</h3>
+<p>Recarga y reparación.</p>
+<div class="price">₡25.000+</div>
+</div>
+
+<div class="card">
+<h3>Transmisión</h3>
+<p>Automática y manual.</p>
+<div class="price">₡80.000+</div>
+</div>
+
+<div class="card">
+<h3>Revisión General</h3>
+<p>Inspección completa del vehículo.</p>
+<div class="price">₡20.000+</div>
+</div>
+
+</div>
+</section>
+
+<section class="brands" id="marcas">
+
+<div class="title">
+<h2 style="color:white;">Marcas que Atendemos</h2>
+</div>
+
+<div class="brand-grid">
+<div class="brand">Toyota</div>
+<div class="brand">Nissan</div>
+<div class="brand">Subaru</div>
+<div class="brand">Ferrari</div>
+<div class="brand">Honda</div>
+<div class="brand">Hyundai</div>
+<div class="brand">Kia</div>
+<div class="brand">BMW</div>
+<div class="brand">Mercedes-Benz</div>
+<div class="brand">Audi</div>
+<div class="brand">Mazda</div>
+<div class="brand">Ford</div>
+</div>
+
+</section>
+
+<section id="garantia">
+
+<div class="title">
+<h2>Experiencia y Garantía</h2>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="number">15+</div>
+<p>Años de experiencia</p>
+</div>
+
+<div class="stat">
+<div class="number">8500+</div>
+<p>Vehículos atendidos</p>
+</div>
+
+<div class="stat">
+<div class="number">100%</div>
+<p>Compromiso con la calidad</p>
+</div>
+
+</div>
+
+<br><br>
+
+<p style="text-align:center;font-size:18px;">
+Garantía de 15 días hasta 1 mes según el trabajo realizado.
+Utilizamos repuestos originales y alternativos certificados de alta calidad.
+</p>
+
+</section>
+
+<section id="galeria">
+
+<div class="title">
+<h2>Galería</h2>
+</div>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+<img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc">
+</div>
+
+</section>
+
+<section>
+
+<div class="title">
+<h2>Opiniones de Clientes</h2>
+</div>
+
+<div class="testimonials">
+
+<div class="testimonial">
+★★★★★ Excelente atención y rapidez.
+</div>
+
+<div class="testimonial">
+★★★★★ Diagnóstico preciso y precios justos.
+</div>
+
+<div class="testimonial">
+★★★★★ Muy recomendados en Turrialba.
+</div>
+
+</div>
+
+</section>
+
+<section id="agenda">
+
+<div class="title">
+<h2>Agendar Revisión</h2>
+</div>
+
+<form id="formulario">
+
+<input id="nombre" placeholder="Nombre" required>
+<input id="marca" placeholder="Marca" required>
+<input id="modelo" placeholder="Modelo" required>
+<input id="anio" placeholder="Año" required>
+
+<select id="servicio">
+<option>Cambio de Aceite</option>
+<option>Frenos</option>
+<option>Alineación y Balanceo</option>
+<option>Suspensión</option>
+<option>Diagnóstico Electrónico</option>
+<option>Aire Acondicionado</option>
+<option>Transmisión</option>
+<option>Revisión General</option>
+</select>
+
+<input id="fecha" type="date" required>
+
+<button type="submit">
+Solicitar Cita por WhatsApp
+</button>
+
+</form>
+
+</section>
+
+<section id="contacto" class="contact">
+
+<div class="title">
+<h2 style="color:white;">Contacto</h2>
+</div>
+
+<div class="contact-grid">
+
+<div>
+<h3>JJRMotor</h3>
+<br>
+<p><b>Propietarios:</b><br>Julian Villalobos e Ignacio Chaves</p>
+<br>
+<p><b>Ubicación:</b><br>Centro de Turrialba, Cartago</p>
+<br>
+<p><b>Horario:</b><br>Lunes a Sábado<br>9:00 AM - 7:00 PM</p>
+<br>
+<p><b>WhatsApp:</b><br>8745-5086</p>
+<br>
+<p>Servicio de grúa disponible y atención de emergencias.</p>
+</div>
+
+<div>
+<iframe src="https://maps.google.com/maps?q=Turrialba,%20Cartago&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+JJRMotor © 2026 | Julian Villalobos & Ignacio Chaves
+</footer>
+
+<a href="https://wa.me/50687455086" class="whatsapp">
+WhatsApp
+</a>
+
+<script>
+document.getElementById('formulario')
+.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+let nombre=document.getElementById('nombre').value;
+let marca=document.getElementById('marca').value;
+let modelo=document.getElementById('modelo').value;
+let anio=document.getElementById('anio').value;
+let servicio=document.getElementById('servicio').value;
+let fecha=document.getElementById('fecha').value;
+
+let mensaje=
+`Hola JJRMotor, deseo agendar una revisión.
+
+Nombre: ${nombre}
+Marca: ${marca}
+Modelo: ${modelo}
+Año: ${anio}
+Servicio: ${servicio}
+Fecha deseada: ${fecha}`;
+
+window.open(
+`https://wa.me/50687455086?text=${encodeURIComponent(mensaje)}`,
+'_blank'
+);
+
+});
+</script>
+
+</body>
+</html>
